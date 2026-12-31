@@ -9,6 +9,7 @@
   <meta property="og:description" content="Generate expressive multi-language voiceovers directly in your browser using Gemini TTS and download merged studio WAV audio." />
   <meta property="og:type" content="website" />
   <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230f766e' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M4 10v4M8 6v12M12 3v18M16 7v10M20 10v4'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
@@ -2823,7 +2824,7 @@
       async function exportStandaloneHtml() {
         try {
           let htmlContent = '';
-          const res = await fetch(window.location.href, { cache: 'no-store' });
+          const res = await fetch('./index.html', { cache: 'no-store' });
           if (res.ok) {
             htmlContent = await res.text();
           }
