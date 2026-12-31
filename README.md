@@ -23,11 +23,16 @@ Single-file, 100% client-side web app built for **GitHub Pages** — bina kisi b
    `https://<your-username>.github.io/<repo-name>/`
 
 ### Option B — Automatic GitHub Actions se Deploy karein
-1. Pura project (jisme `index.html`, `.nojekyll`, aur `.github/workflows/deploy.yml` shamil hain) apne `main` branch par push karein.
+1. Pura static setup (`index.html`, `.nojekyll`, aur `.github/workflows/deploy.yml`) apne `main` branch par push karein.
    - Dhyan rakhein: `.env` ya koi bhi secret key kabhi push mat karein.
 2. Repo ke **Settings -> Pages** me jayein.
-3. **Source** me **GitHub Actions** select karein.
-4. **Actions** tab me jakar `Deploy to GitHub Pages` workflow ko green tick hone dein — aapka app live ho jayega!
+3. **Build and deployment -> Source** me **GitHub Actions** select karein (is step ke bina `actions/configure-pages` me `HttpError: Not Found` error aata hai).
+4. **Actions** tab me jakar `Deploy static content to GitHub Pages` workflow ko select karke **Re-run all jobs** (ya `Run workflow`) par click karein — aapka app live ho jayega!
+
+## Free Hosting & Troubleshooting Checklist
+- **Public Repository:** Free GitHub account par GitHub Pages sirf **Public** repository ke liye free hota hai (Private repo par Pages ke liye GitHub Pro/paid plan chahiye).
+- **Workflow error (`HttpError: Not Found`):** Repo ke **Settings -> Pages -> Source: GitHub Actions** enable karein, phir **Actions -> Re-run all jobs** dabayein.
+- **Node.js 24 ready:** Workflow updated Node.js 24 actions (`actions/checkout@v6`, `actions/configure-pages@v6`, `actions/upload-pages-artifact@v5`, `actions/deploy-pages@v5`) use karta hai.
 
 ## Important Note
 - Ye app 100% browser me chalta hai. Koi server ya `.env` secret required nahi hai.
